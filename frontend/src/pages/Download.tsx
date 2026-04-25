@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { supabase } from "@/integrations/supabase/client";
+import { getApiUrl } from "@/lib/api";
 import { Loader2, Lock, Download as DownloadIcon, FileIcon, AlertCircle } from "lucide-react";
 import { toast } from "sonner";
 
@@ -27,10 +27,11 @@ const Download = () => {
   useEffect(() => {
     (async () => {
       try {
-        const { data, error } = await supabase.functions.invoke(`file-info?id=${encodeURIComponent(id)}`, {
+        const res = await fetch(getApiUrl(`/api/download/${encodeURIComponent(id)}`), {
           method: "GET",
         });
-        if (error) throw error;
+        const data = await res.json().catch(() => null);
+        if (!res.ok) throw new Error(data?.error || "File not available");
         if (!data?.id) throw new Error("Not found");
         setMeta(data as FileMeta);
       } catch (e: unknown) {
@@ -46,14 +47,10 @@ const Download = () => {
     if (meta?.passwordProtected && !password) return toast.error("Password required");
     setDownloading(true);
     try {
-      const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
-      const SUPABASE_PUBLISHABLE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
-      const res = await fetch(`${SUPABASE_URL}/functions/v1/download`, {
+      const res = await fetch(getApiUrl(`/api/download/${encodeURIComponent(id)}`), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          apikey: SUPABASE_PUBLISHABLE_KEY,
-          Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
         },
         body: JSON.stringify({ id, password }),
       });

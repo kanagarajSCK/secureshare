@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { supabase } from "@/integrations/supabase/client";
+import { getApiUrl } from "@/lib/api";
 import { Loader2, Upload as UploadIcon, FileIcon, X } from "lucide-react";
 import { toast } from "sonner";
 import { z } from "zod";
@@ -50,8 +50,15 @@ const Upload = () => {
       if (password) fd.append("password", password);
       fd.append("expirySeconds", String(expiry));
 
-      const { data, error } = await supabase.functions.invoke("upload", { body: fd });
-      if (error) throw error;
+      const res = await fetch(getApiUrl("/api/upload"), {
+        method: "POST",
+        body: fd,
+      });
+      const data = await res.json().catch(() => null);
+
+      if (!res.ok) {
+        throw new Error(data?.error || "Upload failed");
+      }
       if (!data?.id) throw new Error("Upload failed");
 
       navigate(`/share/${data.id}`, {
