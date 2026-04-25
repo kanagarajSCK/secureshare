@@ -1,0 +1,13 @@
+project_id = "secureshare"
+
+[functions.upload]
+verify_jwt = false
+
+[functions.download]
+verify_jwt = false
+
+[functions.file-info]
+verify_jwt = false
+
+[functions.cleanup]
+verify_jwt = false

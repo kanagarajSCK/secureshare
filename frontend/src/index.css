@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* SecureShare design system — soft gradients, trust-forward, dark mode. All HSL. */
+
+@layer base {
+  :root {
+    --background: 220 33% 98%;
+    --foreground: 224 39% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 224 39% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 39% 12%;
+
+    --primary: 245 75% 58%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 270 80% 70%;
+
+    --secondary: 220 20% 95%;
+    --secondary-foreground: 224 39% 12%;
+
+    --muted: 220 20% 95%;
+    --muted-foreground: 220 10% 45%;
+
+    --accent: 180 70% 50%;
+    --accent-foreground: 224 39% 12%;
+
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 150 65% 42%;
+    --success-foreground: 0 0% 100%;
+
+    --border: 220 20% 90%;
+    --input: 220 20% 90%;
+    --ring: 245 75% 58%;
+
+    --radius: 0.875rem;
+
+    --gradient-hero: linear-gradient(135deg, hsl(245 75% 58%) 0%, hsl(270 80% 70%) 50%, hsl(180 70% 60%) 100%);
+    --gradient-soft: linear-gradient(180deg, hsl(220 33% 98%) 0%, hsl(245 60% 96%) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(0 0% 100%) 0%, hsl(245 60% 98%) 100%);
+
+    --shadow-glow: 0 20px 60px -20px hsl(245 75% 58% / 0.35);
+    --shadow-soft: 0 4px 24px -6px hsl(224 39% 12% / 0.08);
+    --shadow-card: 0 8px 32px -12px hsl(245 75% 58% / 0.18);
+
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 224 39% 7%;
+    --foreground: 220 33% 98%;
+
+    --card: 224 35% 11%;
+    --card-foreground: 220 33% 98%;
+
+    --popover: 224 35% 11%;
+    --popover-foreground: 220 33% 98%;
+
+    --primary: 245 85% 68%;
+    --primary-foreground: 224 39% 7%;
+    --primary-glow: 270 85% 75%;
+
+    --secondary: 224 30% 16%;
+    --secondary-foreground: 220 33% 98%;
+
+    --muted: 224 30% 16%;
+    --muted-foreground: 220 15% 65%;
+
+    --accent: 180 70% 55%;
+    --accent-foreground: 224 39% 7%;
+
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 150 60% 50%;
+    --success-foreground: 224 39% 7%;
+
+    --border: 224 30% 18%;
+    --input: 224 30% 18%;
+    --ring: 245 85% 68%;
+
+    --gradient-hero: linear-gradient(135deg, hsl(245 85% 60%) 0%, hsl(270 80% 65%) 50%, hsl(180 70% 50%) 100%);
+    --gradient-soft: linear-gradient(180deg, hsl(224 39% 7%) 0%, hsl(245 40% 12%) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(224 35% 11%) 0%, hsl(245 35% 14%) 100%);
+
+    --shadow-glow: 0 20px 60px -20px hsl(245 85% 68% / 0.45);
+    --shadow-soft: 0 4px 24px -6px hsl(0 0% 0% / 0.4);
+    --shadow-card: 0 8px 32px -12px hsl(245 85% 68% / 0.25);
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "cv11", "ss01";
+    background: var(--gradient-soft);
+    min-height: 100vh;
+  }
+}
+
+@layer utilities {
+  .bg-gradient-hero { background: var(--gradient-hero); }
+  .bg-gradient-card { background: var(--gradient-card); }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+  .shadow-soft { box-shadow: var(--shadow-soft); }
+  .shadow-card { box-shadow: var(--shadow-card); }
+  .text-gradient {
+    background: var(--gradient-hero);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .transition-smooth { transition: var(--transition-smooth); }
+}
