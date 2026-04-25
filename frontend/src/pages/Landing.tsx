@@ -23,7 +23,7 @@ const Landing = () => (
         <h1 className="text-5xl md:text-7xl font-bold tracking-tight max-w-4xl mx-auto leading-[1.05]">
           Share files that
           <br />
-          <span className="text-gradient">vanish on schedule.</span>
+          <span className="text-gradient">expire automatically.</span>
         </h1>
         <p className="mt-6 text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
           Time-limited, password-protected file sharing for developers, freelancers and teams.
